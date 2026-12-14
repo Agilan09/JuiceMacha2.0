@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Juice Macha POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🥥 Juice Macha</h1>
+    <div class="tagline">Pure. Fresh. Tasty.</div>
+  </header>
+
+  <main class="layout">
+    <section class="menu-container">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-target="sec-coconut">🥥 Coconut</button>
+        <button class="tab" data-target="sec-Sugarcane">🎋 Sugarcane</button>
+        <button class="tab" data-target="sec-Signature">🌴 Signature</button>
+        <button class="tab" data-target="sec-Lassi">🥭 Lassi</button>
+        <button class="tab" data-target="sec-Shake">🍨 Shakes</button>
+        <button class="tab" data-target="sec-Special">☁️ Special</button>
+        <button class="tab" data-target="sec-Affogato">🍦 Affogato</button>
+      </nav>
+
+      <div class="series-section sec-coconut" id="sec-coconut">
+        <h3>🥥 Coconut Series</h3>
+        <div id="coconut-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Sugarcane" id="sec-Sugarcane">
+        <h3>🎋 Sugarcane Series</h3>
+        <div id="Sugarcane-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Signature" id="sec-Signature">
+        <h3>🌴 Signature Drinks</h3>
+        <div id="Signature-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Lassi" id="sec-Lassi">
+        <h3>🥭 Coconut Lassi</h3>
+        <div id="Lassi-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Shake" id="sec-Shake">
+        <h3>🍨 Coconut Shakes</h3>
+        <div id="Shake-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Special" id="sec-Special">
+        <h3>☁️ Special Drinks</h3>
+        <div id="Special-series" class="grid-menu"></div>
+      </div>
+      <div class="series-section sec-Affogato" id="sec-Affogato">
+        <h3>🍦 Affogato</h3>
+        <div id="Affogato-series" class="grid-menu"></div>
+      </div>
+    </section>
+
+    <aside class="order-panel">
+      <div class="basket-container">
+        <h3>🛒 Current Order</h3>
+
+        <div class="qty-control">
+          <label for="qty">Quantity per tap</label>
+          <div class="stepper">
+            <button type="button" id="qtyMinus" aria-label="Decrease">−</button>
+            <input type="number" id="qty" value="1" min="1" inputmode="numeric">
+            <button type="button" id="qtyPlus" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <ul id="basketList">
+          <li class="empty">Tap a drink to start an order</li>
+        </ul>
+
+        <div class="basket-total">
+          <strong>Total</strong>
+          <span id="basketTotal">RM0.00</span>
+        </div>
+
+        <div class="submit-section">
+          <input type="hidden" id="paymentMethod" value="Cash">
+          <div class="pay-toggle" id="payToggle">
+            <button type="button" data-pay="Cash" class="active">💵 Cash</button>
+            <button type="button" data-pay="E-Wallet">📱 E-Wallet</button>
+          </div>
+          <button id="submitBtn" onclick="submitOrder()" class="submit-btn" disabled>Submit Order</button>
+        </div>
+        <div id="summary"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="lower">
+    <div class="report-section">
+      <h3>📊 Daily Report</h3>
+      <input type="date" id="reportDate" onchange="fetchReport()">
+      <div class="stats">
+        <div class="stat"><span>Total</span><span id="dayTotal">RM0.00</span></div>
+        <div class="stat"><span>Best seller</span><span id="bestSeller">-</span></div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <canvas id="monthlySalesChart"></canvas>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
