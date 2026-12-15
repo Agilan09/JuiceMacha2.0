@@ -51,7 +51,8 @@ const drinks = [
   { id: 36, name: 'Coconut Ice Cream', price: 3, category: 'Special' },
 
   { id: 37, name: 'Chocolate Affogato', price: 5, category: 'Affogato'},
-  { id: 38, name: 'Dalgona Affogato', price: 5, category: 'Affogato'}
+  { id: 38, name: 'Dalgona Affogato', price: 5, category: 'Affogato'},
+  {id: 39, name: 'Ube Affogato', price: 5, category: 'Affogato'}
 
 ];
 
