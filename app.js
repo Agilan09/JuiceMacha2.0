@@ -45,7 +45,7 @@ const drinks = [
   // Special Drinks
   { id: 31, name: 'Matcha Coco', price: 10, category: 'Special',img: 'matchacoco.jpeg' },
   { id: 32, name: 'Coco Cloud Coffee', price: 10, category: 'Special', img: 'cococloudcoffee.jpeg' },
-  { id: 33, name: 'Coco Cloud Ube', price: 11, category: 'Special' },
+  { id: 33, name: 'Coco Cloud Ube', price: 10, category: 'Special' },
   { id: 34, name: 'Coco Cloud Chocolate', price: 12, category: 'Special' , img: 'cococloudchocolate.jpeg' },
   { id: 35, name: 'Cupid Kiss', price: 11, category: 'Special', img: 'cupidkiss.jpeg' },
   { id: 36, name: 'Coconut Ice Cream', price: 3, category: 'Special' },
